@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "title": "Desenvolvedor Front-end",
+    "company": "TechNova",
+    "location": "São Paulo - SP",
+    "modality": "Remoto",
+    "seniority": "Júnior",
+    "salary": "R$ 4.000 - 6.000",
+    "description": "Desenvolvimento e manutenção de interfaces web modernas, responsivas e acessíveis.",
+    "technologies": ["React", "TypeScript", "CSS"]
+  },
+  {
+    "id": 2,
+    "title": "Analista de Automação de Testes",
+    "company": "QualityLab",
+    "location": "Curitiba - PR",
+    "modality": "Híbrido",
+    "seniority": "Pleno",
+    "salary": "R$ 7.000 - 10.000",
+    "description": "Desenvolvimento de testes automatizados, validação de aplicações e integração de testes ao pipeline CI/CD.",
+    "technologies": ["Playwright", "TypeScript", "GitHub Actions"]
+  },
+  {
+    "id": 3,
+    "title": "Engenheiro de Software",
+    "company": "CodeBridge",
+    "location": "Florianópolis - SC",
+    "modality": "Remoto",
+    "seniority": "Sênior",
+    "salary": "R$ 12.000 - 16.000",
+    "description": "Desenvolvimento de soluções escaláveis e definição de arquiteturas de software.",
+    "technologies": ["Java", "Spring Boot", "Docker"]
+  },
+  {
+    "id": 4,
+    "title": "Desenvolvedor Back-end",
+    "company": "CloudStack",
+    "location": "Curitiba - PR",
+    "modality": "Presencial",
+    "seniority": "Júnior",
+    "salary": "R$ 3.500 - 5.500",
+    "description": "Desenvolvimento de APIs REST e integração com bancos de dados relacionais.",
+    "technologies": ["Node.js", "PostgreSQL", "REST"]
+  },
+  {
+    "id": 5,
+    "title": "Engenheiro DevOps",
+    "company": "DeployHub",
+    "location": "São Paulo - SP",
+    "modality": "Remoto",
+    "seniority": "Pleno",
+    "salary": "R$ 8.000 - 12.000",
+    "description": "Automatização de processos de integração, entrega contínua e gerenciamento de infraestrutura.",
+    "technologies": ["Docker", "Kubernetes", "GitHub Actions"]
+  },
+  {
+    "id": 6,
+    "title": "Analista de Dados",
+    "company": "DataVision",
+    "location": "Porto Alegre - RS",
+    "modality": "Híbrido",
+    "seniority": "Júnior",
+    "salary": "R$ 4.000 - 6.000",
+    "description": "Análise de dados, elaboração de indicadores e desenvolvimento de dashboards.",
+    "technologies": ["Python", "SQL", "Power BI"]
+  },
+  {
+    "id": 7,
+    "title": "Desenvolvedor Full Stack",
+    "company": "WebSolutions",
+    "location": "Belo Horizonte - MG",
+    "modality": "Remoto",
+    "seniority": "Pleno",
+    "salary": "R$ 7.000 - 11.000",
+    "description": "Desenvolvimento de aplicações web completas e integração entre front-end e back-end.",
+    "technologies": ["React", "Node.js", "PostgreSQL"]
+  },
+  {
+    "id": 8,
+    "title": "Arquiteto de Software",
+    "company": "SystemCore",
+    "location": "São Paulo - SP",
+    "modality": "Híbrido",
+    "seniority": "Sênior",
+    "salary": "R$ 16.000 - 22.000",
+    "description": "Definição de arquiteturas, padrões de desenvolvimento e estratégias de escalabilidade.",
+    "technologies": ["Microservices", "Java", "AWS"]
+  },
+  {
+    "id": 9,
+    "title": "Engenheiro de Machine Learning",
+    "company": "IntelliData",
+    "location": "Florianópolis - SC",
+    "modality": "Remoto",
+    "seniority": "Pleno",
+    "salary": "R$ 9.000 - 13.000",
+    "description": "Desenvolvimento e implantação de modelos de aprendizado de máquina.",
+    "technologies": ["Python", "PyTorch", "Scikit-learn"]
+  }
+]
