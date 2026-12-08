@@ -34,14 +34,10 @@ test.describe('DevJobs - Testes E2E', () => {
 
     await expect(page.getByTestId('job-card')).toHaveCount(1);
 
-    await expect(
-      page.getByText('Analista de Automação de Testes'),
-    ).toBeVisible();
+    await expect(page.getByText('Analista de Automação de Testes')).toBeVisible();
   });
 
-  test('deve combinar filtros de modalidade e senioridade', async ({
-    page,
-  }) => {
+  test('deve combinar filtros de modalidade e senioridade', async ({ page }) => {
     await page.getByLabel('Modalidade').selectOption('Remoto');
 
     await page.getByLabel('Senioridade').selectOption('Pleno');
@@ -54,9 +50,11 @@ test.describe('DevJobs - Testes E2E', () => {
 
     await expect(page.getByTestId('job-card')).toHaveCount(5);
 
-    await page.getByRole('button', {
-      name: 'Limpar filtros',
-    }).click();
+    await page
+      .getByRole('button', {
+        name: 'Limpar filtros',
+      })
+      .click();
 
     await expect(page.getByTestId('job-card')).toHaveCount(9);
   });
@@ -68,31 +66,35 @@ test.describe('DevJobs - Testes E2E', () => {
       }),
     });
 
-    await card.getByRole('button', {
-      name: 'Ver detalhes',
-    }).click();
+    await card
+      .getByRole('button', {
+        name: 'Ver detalhes',
+      })
+      .click();
 
-    await expect(
-      card.getByText('Sobre a oportunidade'),
-    ).toBeVisible();
+    await expect(card.getByText('Sobre a oportunidade')).toBeVisible();
 
-    await card.getByRole('button', {
-      name: 'Ocultar detalhes',
-    }).click();
+    await card
+      .getByRole('button', {
+        name: 'Ocultar detalhes',
+      })
+      .click();
 
-    await expect(
-      card.getByText('Sobre a oportunidade'),
-    ).not.toBeVisible();
+    await expect(card.getByText('Sobre a oportunidade')).not.toBeVisible();
   });
 
   test('deve favoritar uma vaga', async ({ page }) => {
-    await page.getByRole('button', {
-      name: 'Favoritar Desenvolvedor Front-end',
-    }).click();
+    await page
+      .getByRole('button', {
+        name: 'Favoritar Desenvolvedor Front-end',
+      })
+      .click();
 
-    await page.getByRole('button', {
-      name: /Favoritos/,
-    }).click();
+    await page
+      .getByRole('button', {
+        name: /Favoritos/,
+      })
+      .click();
 
     await expect(page.getByTestId('job-card')).toHaveCount(1);
 
@@ -103,18 +105,20 @@ test.describe('DevJobs - Testes E2E', () => {
     ).toBeVisible();
   });
 
-  test('deve manter os favoritos após recarregar a página', async ({
-    page,
-  }) => {
-    await page.getByRole('button', {
-      name: 'Favoritar Desenvolvedor Front-end',
-    }).click();
+  test('deve manter os favoritos após recarregar a página', async ({ page }) => {
+    await page
+      .getByRole('button', {
+        name: 'Favoritar Desenvolvedor Front-end',
+      })
+      .click();
 
     await page.reload();
 
-    await page.getByRole('button', {
-      name: /Favoritos/,
-    }).click();
+    await page
+      .getByRole('button', {
+        name: /Favoritos/,
+      })
+      .click();
 
     await expect(page.getByTestId('job-card')).toHaveCount(1);
 
@@ -126,33 +130,37 @@ test.describe('DevJobs - Testes E2E', () => {
   });
 
   test('deve remover uma vaga dos favoritos', async ({ page }) => {
-    await page.getByRole('button', {
-      name: 'Favoritar Desenvolvedor Front-end',
-    }).click();
+    await page
+      .getByRole('button', {
+        name: 'Favoritar Desenvolvedor Front-end',
+      })
+      .click();
 
-    await page.getByRole('button', {
-      name: /Favoritos/,
-    }).click();
+    await page
+      .getByRole('button', {
+        name: /Favoritos/,
+      })
+      .click();
 
-    await page.getByRole('button', {
-      name: 'Remover Desenvolvedor Front-end dos favoritos',
-    }).click();
+    await page
+      .getByRole('button', {
+        name: 'Remover Desenvolvedor Front-end dos favoritos',
+      })
+      .click();
 
-    await expect(
-      page.getByText('Nenhuma vaga encontrada'),
-    ).toBeVisible();
+    await expect(page.getByText('Nenhuma vaga encontrada')).toBeVisible();
   });
 
   test('deve tratar pesquisas sem resultados', async ({ page }) => {
     await page.getByLabel('Pesquisar vaga').fill('xyz123');
 
-    await expect(
-      page.getByText('Nenhuma vaga encontrada'),
-    ).toBeVisible();
+    await expect(page.getByText('Nenhuma vaga encontrada')).toBeVisible();
 
-    await page.getByRole('button', {
-      name: 'Explorar todas as vagas',
-    }).click();
+    await page
+      .getByRole('button', {
+        name: 'Explorar todas as vagas',
+      })
+      .click();
 
     await expect(page.getByTestId('job-card')).toHaveCount(9);
   });

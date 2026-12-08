@@ -13,15 +13,11 @@ export function filterJobs(jobs: Job[], filters: Filters): Job[] {
     const matchesSearch =
       job.title.toLowerCase().includes(search) ||
       job.company.toLowerCase().includes(search) ||
-      job.technologies.some((technology) =>
-        technology.toLowerCase().includes(search),
-      );
+      job.technologies.some((technology) => technology.toLowerCase().includes(search));
 
-    const matchesModality =
-      filters.modality === '' || job.modality === filters.modality;
+    const matchesModality = filters.modality === '' || job.modality === filters.modality;
 
-    const matchesSeniority =
-      filters.seniority === '' || job.seniority === filters.seniority;
+    const matchesSeniority = filters.seniority === '' || job.seniority === filters.seniority;
 
     return matchesSearch && matchesModality && matchesSeniority;
   });

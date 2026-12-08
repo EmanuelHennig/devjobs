@@ -16,9 +16,7 @@ export function JobFilters({ filters, onChange }: JobFiltersProps) {
           type="search"
           placeholder="Cargo, empresa ou tecnologia..."
           value={filters.search}
-          onChange={(event) =>
-            onChange({ ...filters, search: event.target.value })
-          }
+          onChange={(event) => onChange({ ...filters, search: event.target.value })}
         />
       </div>
 
@@ -28,9 +26,7 @@ export function JobFilters({ filters, onChange }: JobFiltersProps) {
         <select
           id="modality"
           value={filters.modality}
-          onChange={(event) =>
-            onChange({ ...filters, modality: event.target.value })
-          }
+          onChange={(event) => onChange({ ...filters, modality: event.target.value })}
         >
           <option value="">Todas</option>
           <option value="Remoto">Remoto</option>
@@ -45,9 +41,7 @@ export function JobFilters({ filters, onChange }: JobFiltersProps) {
         <select
           id="seniority"
           value={filters.seniority}
-          onChange={(event) =>
-            onChange({ ...filters, seniority: event.target.value })
-          }
+          onChange={(event) => onChange({ ...filters, seniority: event.target.value })}
         >
           <option value="">Todos os níveis</option>
           <option value="Júnior">Júnior</option>
