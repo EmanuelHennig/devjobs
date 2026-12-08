@@ -1,122 +1,157 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import { JobCard } from './components/JobCard';
+import { JobFilters } from './components/JobFilters';
+import { useFavorites } from './hooks/useFavorites';
+import { filterJobs } from './utils/filterJobs';
+import type { Filters } from './utils/filterJobs';
+import jobs from './data/jobs.json';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [filters, setFilters] = useState<Filters>({
+    search: '',
+    modality: '',
+    seniority: '',
+  });
+
+  const [showFavorites, setShowFavorites] = useState(false);
+
+  const { favorites, toggleFavorite, isFavorite } = useFavorites();
+
+  const filteredJobs = filterJobs(jobs, filters);
+
+  const displayedJobs = showFavorites
+    ? filteredJobs.filter((job) => favorites.includes(job.id))
+    : filteredJobs;
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+      <header className="header">
+        <nav className="navbar">
+          <a className="brand" href="#inicio">
+            Dev<span>Jobs</span>
+          </a>
+
+          <div className="nav-links">
+            <button
+              className={!showFavorites ? 'selected' : ''}
+              aria-pressed={!showFavorites}
+              onClick={() => setShowFavorites(false)}
+            >
+              Explorar vagas
+            </button>
+
+            <button
+              className={showFavorites ? 'selected' : ''}
+              aria-pressed={showFavorites}
+              onClick={() => setShowFavorites(true)}
+            >
+              ♡ Favoritos ({favorites.length})
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <section className="hero" id="inicio">
+        <div className="hero-content">
+          <span className="hero-label">OPORTUNIDADES EM TECNOLOGIA</span>
+
+          <h1>Encontre sua próxima oportunidade.</h1>
+
           <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+            Explore vagas, descubra novas empresas e dê o próximo passo na sua carreira em
+            tecnologia.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+          <div className="hero-stats">
+            <div>
+              <strong>{jobs.length}</strong>
+              <span>Vagas disponíveis</span>
+            </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+            <div>
+              <strong>{new Set(jobs.map((job) => job.company)).size}</strong>
+              <span>Empresas</span>
+            </div>
+
+            <div>
+              <strong>{jobs.filter((job) => job.modality === 'Remoto').length}</strong>
+              <span>Vagas remotas</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <main className="main-content">
+        <JobFilters filters={filters} onChange={setFilters} />
+
+        <div className="results-header">
+          <div>
+            <h2>{showFavorites ? 'Minhas vagas favoritas' : 'Vagas disponíveis'}</h2>
+
+            <p data-testid="results-count" aria-live="polite">
+              {displayedJobs.length}{' '}
+              {displayedJobs.length === 1 ? 'vaga encontrada' : 'vagas encontradas'}
+            </p>
+          </div>
+        </div>
+
+        {displayedJobs.length > 0 ? (
+          <section className="jobs-grid" aria-label="Lista de vagas">
+            {displayedJobs.map((job) => (
+              <JobCard
+                key={job.id}
+                job={job}
+                favorite={isFavorite(job.id)}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          </section>
+        ) : (
+          <section className="empty-state">
+            <h2>Nenhuma vaga encontrada</h2>
+
+            <p>
+              {showFavorites
+                ? 'Favorite novas vagas ou altere os filtros.'
+                : 'Tente alterar os filtros da sua pesquisa.'}
+            </p>
+
+            <button
+              className="primary-button"
+              onClick={() => {
+                setFilters({
+                  search: '',
+                  modality: '',
+                  seniority: '',
+                });
+
+                setShowFavorites(false);
+              }}
+            >
+              Explorar todas as vagas
+            </button>
+          </section>
+        )}
+
+        <aside className="advertisement">
+          <span>PUBLICIDADE</span>
+          <h3>Sua empresa pode aparecer aqui</h3>
+          <p>Espaço reservado para anúncios e oportunidades patrocinadas.</p>
+        </aside>
+      </main>
+
+      <footer className="footer">
+        <strong>DevJobs</strong>
+
+        <p>Projeto acadêmico de Integração Contínua — UTFPR.</p>
+
+        <p>Aplicação demonstrativa. As vagas e empresas são fictícias.</p>
+
+        <small>© 2026 DevJobs</small>
+      </footer>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
