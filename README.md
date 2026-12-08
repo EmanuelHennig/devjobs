@@ -10,6 +10,7 @@ O DevJobs é uma Single Page Application (SPA) desenvolvida como trabalho práti
 O projeto tem como objetivo aplicar práticas de desenvolvimento de software, versionamento, integração contínua, entrega contínua, testes automatizados, qualidade de código, segurança, monitoramento e containerização.
 
 - **Autor:** Emanuel de Souza Hennig
+- **Versão atual:** 1.0.0
 - **Repositório:** https://github.com/EmanuelHennig/devjobs
 - **Aplicação publicada:** https://emanuelhennig.github.io/devjobs/
 - **Imagem Docker:** ghcr.io/emanuelhennig/devjobs:latest
