@@ -13,6 +13,9 @@ RUN npm run build
 
 # Stage 2: Serve application
 FROM nginxinc/nginx-unprivileged:alpine
+LABEL org.opencontainers.image.source="https://github.com/EmanuelHennig/devjobs"
+LABEL org.opencontainers.image.description="DevJobs - Portal de vagas de tecnologia"
+LABEL org.opencontainers.image.licenses="UNLICENSED"
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
