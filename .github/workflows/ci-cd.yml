@@ -223,7 +223,7 @@ jobs:
         run: |
           docker run -d \
             --name devjobs-ci \
-            -p 8080:80 \
+            -p 8080:8080 \
             devjobs:ci
 
       - name: Validate container
