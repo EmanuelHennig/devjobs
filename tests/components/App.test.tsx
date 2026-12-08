@@ -21,20 +21,13 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.type(
-      screen.getByLabelText('Pesquisar vaga'),
-      'QualityLab',
-    );
+    await user.type(screen.getByLabelText('Pesquisar vaga'), 'QualityLab');
 
     expect(screen.getAllByTestId('job-card')).toHaveLength(1);
 
-    expect(
-      screen.getByText('Analista de Automação de Testes'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Analista de Automação de Testes')).toBeInTheDocument();
 
-    expect(screen.getByTestId('results-count')).toHaveTextContent(
-      '1 vaga encontrada',
-    );
+    expect(screen.getByTestId('results-count')).toHaveTextContent('1 vaga encontrada');
   });
 
   it('deve filtrar por modalidade', async () => {
@@ -42,10 +35,7 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.selectOptions(
-      screen.getByLabelText('Modalidade'),
-      'Remoto',
-    );
+    await user.selectOptions(screen.getByLabelText('Modalidade'), 'Remoto');
 
     expect(screen.getAllByTestId('job-card')).toHaveLength(5);
   });
@@ -55,10 +45,7 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.selectOptions(
-      screen.getByLabelText('Senioridade'),
-      'Júnior',
-    );
+    await user.selectOptions(screen.getByLabelText('Senioridade'), 'Júnior');
 
     expect(screen.getAllByTestId('job-card')).toHaveLength(3);
   });
@@ -68,14 +55,9 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.selectOptions(
-      screen.getByLabelText('Modalidade'),
-      'Remoto',
-    );
+    await user.selectOptions(screen.getByLabelText('Modalidade'), 'Remoto');
 
-    await user.click(
-      screen.getByRole('button', { name: 'Limpar filtros' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Limpar filtros' }));
 
     expect(screen.getAllByTestId('job-card')).toHaveLength(9);
   });
@@ -91,15 +73,11 @@ describe('DevJobs App', () => {
       }),
     );
 
-    await user.click(
-      screen.getByRole('button', { name: /Favoritos/ }),
-    );
+    await user.click(screen.getByRole('button', { name: /Favoritos/ }));
 
     expect(screen.getAllByTestId('job-card')).toHaveLength(1);
 
-    expect(
-      screen.getByText('Desenvolvedor Front-end'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Desenvolvedor Front-end')).toBeInTheDocument();
   });
 
   it('deve remover uma vaga dos favoritos', async () => {
@@ -113,9 +91,7 @@ describe('DevJobs App', () => {
       }),
     );
 
-    await user.click(
-      screen.getByRole('button', { name: /Favoritos/ }),
-    );
+    await user.click(screen.getByRole('button', { name: /Favoritos/ }));
 
     await user.click(
       screen.getByRole('button', {
@@ -123,13 +99,9 @@ describe('DevJobs App', () => {
       }),
     );
 
-    expect(
-      screen.getByText('Nenhuma vaga encontrada'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Nenhuma vaga encontrada')).toBeInTheDocument();
 
-    expect(
-      screen.getByText('Favorite novas vagas ou altere os filtros.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Favorite novas vagas ou altere os filtros.')).toBeInTheDocument();
   });
 
   it('deve exibir mensagem quando não encontrar vagas', async () => {
@@ -137,14 +109,9 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.type(
-      screen.getByLabelText('Pesquisar vaga'),
-      'xyz123',
-    );
+    await user.type(screen.getByLabelText('Pesquisar vaga'), 'xyz123');
 
-    expect(
-      screen.getByText('Nenhuma vaga encontrada'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Nenhuma vaga encontrada')).toBeInTheDocument();
   });
 
   it('deve permitir voltar à listagem completa', async () => {
@@ -152,10 +119,7 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.type(
-      screen.getByLabelText('Pesquisar vaga'),
-      'xyz123',
-    );
+    await user.type(screen.getByLabelText('Pesquisar vaga'), 'xyz123');
 
     await user.click(
       screen.getByRole('button', {
@@ -171,13 +135,9 @@ describe('DevJobs App', () => {
 
     render(<App />);
 
-    await user.click(
-      screen.getByRole('button', { name: /Favoritos/ }),
-    );
+    await user.click(screen.getByRole('button', { name: /Favoritos/ }));
 
-    await user.click(
-      screen.getByRole('button', { name: 'Explorar vagas' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Explorar vagas' }));
 
     expect(screen.getAllByTestId('job-card')).toHaveLength(9);
   });

@@ -16,9 +16,7 @@ function loadFavorites(): number[] {
       return [];
     }
 
-    return parsed.filter(
-      (id): id is number => typeof id === 'number',
-    );
+    return parsed.filter((id): id is number => typeof id === 'number');
   } catch {
     return [];
   }

@@ -54,15 +54,13 @@ function App() {
 
       <section className="hero" id="inicio">
         <div className="hero-content">
-          <span className="hero-label">
-            OPORTUNIDADES EM TECNOLOGIA
-          </span>
+          <span className="hero-label">OPORTUNIDADES EM TECNOLOGIA</span>
 
           <h1>Encontre sua próxima oportunidade.</h1>
 
           <p>
-            Explore vagas, descubra novas empresas e dê o próximo
-            passo na sua carreira em tecnologia.
+            Explore vagas, descubra novas empresas e dê o próximo passo na sua carreira em
+            tecnologia.
           </p>
 
           <div className="hero-stats">
@@ -72,16 +70,12 @@ function App() {
             </div>
 
             <div>
-              <strong>
-                {new Set(jobs.map((job) => job.company)).size}
-              </strong>
+              <strong>{new Set(jobs.map((job) => job.company)).size}</strong>
               <span>Empresas</span>
             </div>
 
             <div>
-              <strong>
-                {jobs.filter((job) => job.modality === 'Remoto').length}
-              </strong>
+              <strong>{jobs.filter((job) => job.modality === 'Remoto').length}</strong>
               <span>Vagas remotas</span>
             </div>
           </div>
@@ -93,15 +87,11 @@ function App() {
 
         <div className="results-header">
           <div>
-            <h2>
-              {showFavorites ? 'Minhas vagas favoritas' : 'Vagas disponíveis'}
-            </h2>
+            <h2>{showFavorites ? 'Minhas vagas favoritas' : 'Vagas disponíveis'}</h2>
 
             <p data-testid="results-count" aria-live="polite">
               {displayedJobs.length}{' '}
-              {displayedJobs.length === 1
-                ? 'vaga encontrada'
-                : 'vagas encontradas'}
+              {displayedJobs.length === 1 ? 'vaga encontrada' : 'vagas encontradas'}
             </p>
           </div>
         </div>
@@ -147,9 +137,7 @@ function App() {
         <aside className="advertisement">
           <span>PUBLICIDADE</span>
           <h3>Sua empresa pode aparecer aqui</h3>
-          <p>
-            Espaço reservado para anúncios e oportunidades patrocinadas.
-          </p>
+          <p>Espaço reservado para anúncios e oportunidades patrocinadas.</p>
         </aside>
       </main>
 
@@ -158,9 +146,7 @@ function App() {
 
         <p>Projeto acadêmico de Integração Contínua — UTFPR.</p>
 
-        <p>
-          Aplicação demonstrativa. As vagas e empresas são fictícias.
-        </p>
+        <p>Aplicação demonstrativa. As vagas e empresas são fictícias.</p>
 
         <small>© 2026 DevJobs</small>
       </footer>

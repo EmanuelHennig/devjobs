@@ -8,13 +8,7 @@ const job = jobs[0];
 
 describe('JobCard', () => {
   it('deve exibir as informações da vaga', () => {
-    render(
-      <JobCard
-        job={job}
-        favorite={false}
-        onToggleFavorite={vi.fn()}
-      />,
-    );
+    render(<JobCard job={job} favorite={false} onToggleFavorite={vi.fn()} />);
 
     expect(screen.getByText(job.title)).toBeInTheDocument();
     expect(screen.getByText(job.company)).toBeInTheDocument();
@@ -25,13 +19,7 @@ describe('JobCard', () => {
   });
 
   it('deve exibir as tecnologias da vaga', () => {
-    render(
-      <JobCard
-        job={job}
-        favorite={false}
-        onToggleFavorite={vi.fn()}
-      />,
-    );
+    render(<JobCard job={job} favorite={false} onToggleFavorite={vi.fn()} />);
 
     job.technologies.forEach((technology) => {
       expect(screen.getByText(technology)).toBeInTheDocument();
@@ -41,25 +29,15 @@ describe('JobCard', () => {
   it('deve exibir e ocultar os detalhes da vaga', async () => {
     const user = userEvent.setup();
 
-    render(
-      <JobCard
-        job={job}
-        favorite={false}
-        onToggleFavorite={vi.fn()}
-      />,
-    );
+    render(<JobCard job={job} favorite={false} onToggleFavorite={vi.fn()} />);
 
     expect(screen.queryByText(job.description)).not.toBeInTheDocument();
 
-    await user.click(
-      screen.getByRole('button', { name: 'Ver detalhes' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Ver detalhes' }));
 
     expect(screen.getByText(job.description)).toBeInTheDocument();
 
-    await user.click(
-      screen.getByRole('button', { name: 'Ocultar detalhes' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Ocultar detalhes' }));
 
     expect(screen.queryByText(job.description)).not.toBeInTheDocument();
   });
@@ -68,13 +46,7 @@ describe('JobCard', () => {
     const user = userEvent.setup();
     const onToggleFavorite = vi.fn();
 
-    render(
-      <JobCard
-        job={job}
-        favorite={false}
-        onToggleFavorite={onToggleFavorite}
-      />,
-    );
+    render(<JobCard job={job} favorite={false} onToggleFavorite={onToggleFavorite} />);
 
     await user.click(
       screen.getByRole('button', {
@@ -86,13 +58,7 @@ describe('JobCard', () => {
   });
 
   it('deve indicar quando a vaga está favoritada', () => {
-    render(
-      <JobCard
-        job={job}
-        favorite={true}
-        onToggleFavorite={vi.fn()}
-      />,
-    );
+    render(<JobCard job={job} favorite={true} onToggleFavorite={vi.fn()} />);
 
     expect(
       screen.getByRole('button', {

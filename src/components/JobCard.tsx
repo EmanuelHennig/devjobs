@@ -7,28 +7,18 @@ interface JobCardProps {
   onToggleFavorite: (id: number) => void;
 }
 
-export function JobCard({
-  job,
-  favorite,
-  onToggleFavorite,
-}: JobCardProps) {
+export function JobCard({ job, favorite, onToggleFavorite }: JobCardProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
     <article className="job-card" data-testid="job-card">
       <div className="job-header">
-        <div className="company-logo">
-          {job.company.substring(0, 2).toUpperCase()}
-        </div>
+        <div className="company-logo">{job.company.substring(0, 2).toUpperCase()}</div>
 
         <button
           type="button"
           className={`favorite-button ${favorite ? 'active' : ''}`}
-          aria-label={
-            favorite
-              ? `Remover ${job.title} dos favoritos`
-              : `Favoritar ${job.title}`
-          }
+          aria-label={favorite ? `Remover ${job.title} dos favoritos` : `Favoritar ${job.title}`}
           aria-pressed={favorite}
           onClick={() => onToggleFavorite(job.id)}
         >
